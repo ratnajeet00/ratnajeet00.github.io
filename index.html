@@ -19,7 +19,7 @@
     <meta name="author" content="Ratnajeet Patil" />
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow" />
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="Ratnajeet Patil | AI/ML Researcher & Engineer" />
     <meta
@@ -30,60 +30,74 @@
     <meta property="og:url" content="https://www.ratnajeet.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ratnajeet Patil Portfolio" />
-    
+
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://www.ratnajeet.dev/" />
     <meta name="twitter:title" content="Ratnajeet Patil | AI/ML Researcher & Engineer" />
     <meta name="twitter:description" content="AI/ML Researcher specializing in computer vision and machine learning. Research author on RFID systems and developer of No-Reference Image Quality Assessment (NR-IQA) libraries." />
     <meta name="twitter:image" content="https://www.ratnajeet.dev/img/profile-photo.jpeg" />
-    
+
     <!-- Canonical URL -->
     <link rel="canonical" href="https://www.ratnajeet.dev/" />
-    
+
     <title>Ratnajeet Patil | AI/ML Researcher & Engineer | Portfolio</title>
-    
+
     <!-- Favicon -->
-    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon" />
-    
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    
-    <!-- Google Fonts — Inter + Fragment Mono -->
+
+    <!-- Google Fonts — Playfair Display + Inter + Fragment Mono -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Inter:wght@400;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap"
       rel="stylesheet"
     />
-    
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-    
+
     <!-- CSS -->
     <link rel="stylesheet" href="css/styles.css" />
 
-    <!-- Set initial theme before paint to avoid flash -->
+    <!-- Set initial theme + JS flag before paint to avoid flash -->
     <script>
       (function () {
         var t = localStorage.getItem('theme');
         if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('js');
       })();
     </script>
   </head>
   <body>
+    <!-- Icon sprite (Phosphor, regular weight) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <symbol id="i-linkedin" viewBox="0 0 256 256"><path fill="currentColor" d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 256 256"><path fill="currentColor" d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+      <symbol id="i-envelope" viewBox="0 0 256 256"><path fill="currentColor" d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 256 256"><path fill="currentColor" d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 256 256"><path fill="currentColor" d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 256 256"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 256 256"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 256 256"><path fill="currentColor" d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol>
+    </svg>
+
     <!-- Page Loader -->
     <div class="loader" id="loader">
       <div class="loader-text">Ratnajeet Patil</div>
       <div class="loader-line"></div>
     </div>
 
+    <!-- Scroll progress hairline -->
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
+
+    <!-- Skip link -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Mobile Menu Overlay -->
-    <nav class="mobile-menu-overlay" id="mobile-menu">
+    <nav class="mobile-menu-overlay" id="mobile-menu" aria-label="Mobile">
       <ul>
         <li><a href="#home" class="mobile-nav-link">Home</a></li>
         <li><a href="#about" class="mobile-nav-link">About</a></li>
@@ -96,9 +110,9 @@
     </nav>
 
     <header id="site-header">
-      <nav id="navbar">
-        <div class="container">
-          <h1 id="logo"><a href="index.html">Ratnajeet Patil</a></h1>
+      <nav id="navbar" aria-label="Primary">
+        <div class="container nav-inner">
+          <a href="index.html" id="logo">Ratnajeet&nbsp;Patil<span class="logo-dot" aria-hidden="true">.</span></a>
           <ul>
             <li><a href="#home" class="current">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -109,103 +123,131 @@
             <li><a href="#projects">Projects</a></li>
           </ul>
           <div class="nav-actions">
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" data-hover>
-              <i class="fas fa-sun"></i>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+              <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+              <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
             </button>
-            <div class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
               <span class="bar"></span>
               <span class="bar"></span>
               <span class="bar"></span>
-            </div>
+            </button>
           </div>
         </div>
       </nav>
     </header>
 
-    <main>
-      <!-- Hero Section -->
+    <main id="main">
+      <!-- ================= HERO ================= -->
       <section id="home" class="hero">
-        <div class="container">
+        <div class="container hero-grid">
           <div class="hero-content">
-            <h2>AI/ML Researcher & Engineer</h2>
-            <h1 id="hero-heading">Ratnajeet Patil</h1>
-            <p>
-              Applying machine learning and research to real-world 
+            <p class="hero-eyebrow reveal-element delay-1">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              AI/ML Researcher &amp; Engineer <span class="eyebrow-sep" aria-hidden="true">/</span> Pune, India
+            </p>
+            <h1 id="hero-heading" class="hero-title">
+              <span class="line"><span class="line-inner">Ratnajeet</span></span>
+              <span class="line"><span class="line-inner"><em>Patil</em></span></span>
+            </h1>
+            <p class="hero-lede reveal-element delay-2">
+              Applying machine learning and research to real-world
               problems in computer vision and intelligent systems.
             </p>
-            <div class="cta-buttons">
-              <a href="#research" class="btn primary-btn">Research</a>
-              <a href="ratnajeet's Resume.pdf" class="btn secondary-btn" download>Resume</a>
+            <div class="cta-buttons reveal-element delay-3">
+              <a href="#research" class="btn btn-primary">
+                Research
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+              <a href="ratnajeet's Resume.pdf" class="btn btn-ghost" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                Resume
+              </a>
             </div>
-            <div class="social-icons">
-              <a
-                href="https://www.linkedin.com/in/ratnajeet-patil-770b4a24a/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                data-hover
-              ><i class="fab fa-linkedin"></i></a>
-              <a
-                href="https://github.com/ratnajeet00"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                data-hover
-              ><i class="fab fa-github"></i></a>
-              <a
-                href="mailto:ratnajeetpatil64@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Email"
-                data-hover
-              ><i class="fas fa-envelope"></i></a>
+            <ul class="socials reveal-element delay-4">
+              <li>
+                <a href="https://www.linkedin.com/in/ratnajeet-patil-770b4a24a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ratnajeet00" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:ratnajeetpatil64@gmail.com" aria-label="Email">
+                  <svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="hero-portrait reveal-element delay-2">
+            <div class="portrait-frame">
+              <picture>
+                <source
+                  srcset="img/profile-photo-480.webp 480w, img/profile-photo-800.webp 800w"
+                  sizes="(max-width: 940px) 90vw, 420px"
+                  type="image/webp"
+                />
+                <img
+                  src="img/profile-photo.jpeg"
+                  alt="Ratnajeet Patil - AI/ML Researcher and Engineer Profile Photo"
+                  width="800"
+                  height="800"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
+              <span class="portrait-corner corner-tl" aria-hidden="true"></span>
+              <span class="portrait-corner corner-br" aria-hidden="true"></span>
             </div>
-            <div class="hero-metrics reveal-element delay-3">
-              <div class="metric">
-                <span class="metric-value">Published</span>
-                <span class="metric-label">Research Paper · RFID</span>
-              </div>
-              <div class="metric">
-                <span class="metric-value">DIQA</span>
-                <span class="metric-label">AI · NR-IQA Library</span>
-              </div>
-              <div class="metric">
-                <span class="metric-value">LLM Scorer</span>
-                <span class="metric-label">Modular Benchmark Framework</span>
-              </div>
+            <figcaption><span>Fig. 01</span> Ratnajeet Patil — AI/ML Researcher &amp; Engineer</figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-metrics reveal-element delay-4">
+          <div class="container metrics-grid">
+            <div class="metric">
+              <span class="metric-value">Published</span>
+              <span class="metric-label">Research Paper · RFID</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">DIQA</span>
+              <span class="metric-label">AI · NR-IQA Library</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">LLM Scorer</span>
+              <span class="metric-label">Modular Benchmark Framework</span>
             </div>
           </div>
         </div>
-        <div class="scroll-indicator">
+
+        <div class="scroll-indicator" aria-hidden="true">
           <span>Scroll</span>
           <div class="arrow"></div>
         </div>
       </section>
 
-      <!-- About Section -->
-      <section id="about" class="about">
+      <!-- ================= ABOUT ================= -->
+      <section id="about" class="section about">
         <div class="container">
-          <span class="section-label reveal-element">— 01 About</span>
+          <p class="section-label reveal-element"><span class="section-index">01</span> About</p>
           <div class="section-header reveal-element delay-1">
-            <h2>About Me</h2>
+            <h2 id="about-title">About Me</h2>
           </div>
-          <div class="about-content">
-            <div class="about-image reveal-element delay-2">
-              <img
-                src="img/profile-photo.jpeg"
-                alt="Ratnajeet Patil - AI/ML Researcher and Engineer Profile Photo"
-                width="300"
-                height="300"
-              />
-            </div>
-            <div class="about-text">
-              <p class="reveal-element delay-2">
+          <div class="about-grid">
+            <div class="about-lead">
+              <p class="lead reveal-element delay-2">
                 I am an AI/ML researcher and engineer focused on applying
                 machine learning and computer vision to real-world problems.
                 My work spans from publishing research on RFID-based systems
                 to building a No-Reference Image Quality Assessment library that
                 predicts perceptual image quality with a unified API.
               </p>
+            </div>
+            <div class="about-body">
               <p class="reveal-element delay-3">
                 Beyond research, I build intelligent tools and pipelines — an XGBoost-based
                 model router that dynamically selects the most accurate quality models, backed
@@ -213,339 +255,407 @@
                 frameworks for benchmarking large language models across reasoning, coding, and
                 knowledge tasks.
               </p>
-              <div class="about-details reveal-element delay-3">
+              <dl class="about-details reveal-element delay-3">
                 <div class="detail-item">
-                  <span class="detail-label">Name</span>
-                  <span class="detail-info">Ratnajeet</span>
+                  <dt>Name</dt>
+                  <dd>Ratnajeet</dd>
                 </div>
                 <div class="detail-item">
-                  <span class="detail-label">Email</span>
-                  <span class="detail-info">ratnajeetpatil64@gmail.com</span>
+                  <dt>Email</dt>
+                  <dd><a href="mailto:ratnajeetpatil64@gmail.com">ratnajeetpatil64@gmail.com</a></dd>
                 </div>
                 <div class="detail-item">
-                  <span class="detail-label">Location</span>
-                  <span class="detail-info">Pune, Maharashtra</span>
+                  <dt>Location</dt>
+                  <dd>Pune, Maharashtra</dd>
                 </div>
-              </div>
-              <a href="ratnajeet's Resume.pdf" class="btn primary-btn reveal-element delay-4" download data-hover
-                >Download Resume</a
-              >
+              </dl>
+              <a href="ratnajeet's Resume.pdf" class="btn btn-primary reveal-element delay-4" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                Download Resume
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Experience Section -->
-      <section id="experience" class="experience">
+      <!-- ================= EXPERIENCE ================= -->
+      <section id="experience" class="section experience">
         <div class="container">
-          <span class="section-label reveal-element">— 02 Experience</span>
+          <p class="section-label reveal-element"><span class="section-index">02</span> Experience</p>
           <div class="section-header reveal-element delay-1">
-            <h2>Work Experience</h2>
+            <h2 id="experience-title">Work Experience</h2>
           </div>
-          <div class="timeline">
-            <div class="timeline-item reveal-element delay-2">
-              <div class="timeline-content">
-                <h3>Software Development Intern</h3>
-                <h4>Sujalam Chemicals</h4>
-                <p class="timeline-date">June 2023 – August 2023</p>
-                <ul class="responsibilities">
-                  <li>
-                    Developed cross-platform inventory management app using
-                    React Native, improving operational efficiency by 70%
-                  </li>
-                  <li>
-                    Designed intuitive UI/UX that reduced user onboarding time
-                    by 50% and increased staff adoption
-                  </li>
-                  <li>
-                    Implemented real-time order tracking and analytics dashboard
-                    utilized daily by 10+ staff members
-                  </li>
-                </ul>
-              </div>
+          <article class="entry reveal-element delay-2">
+            <div class="entry-meta">
+              <time class="entry-date">June 2023 – August 2023</time>
+              <span class="entry-badge">Internship</span>
             </div>
-          </div>
+            <div class="entry-body">
+              <h3>Software Development Intern</h3>
+              <p class="entry-org">Sujalam Chemicals</p>
+              <ul class="responsibilities" role="list">
+                <li>
+                  Developed cross-platform inventory management app using
+                  React Native, improving operational efficiency by 70%
+                </li>
+                <li>
+                  Designed intuitive UI/UX that reduced user onboarding time
+                  by 50% and increased staff adoption
+                </li>
+                <li>
+                  Implemented real-time order tracking and analytics dashboard
+                  utilized daily by 10+ staff members
+                </li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- Research & Leadership Section -->
-      <section id="research" class="education">
+      <!-- ================= RESEARCH ================= -->
+      <section id="research" class="section research">
         <div class="container">
-          <span class="section-label reveal-element">— 03 Research</span>
+          <p class="section-label reveal-element"><span class="section-index">03</span> Research</p>
           <div class="section-header reveal-element delay-1">
-            <h2>Research & Leadership</h2>
+            <h2 id="research-title">Research &amp; Leadership</h2>
           </div>
-          <div class="education-content">
-            <div class="education-item reveal-element delay-2">
+
+          <article class="entry reveal-element delay-2">
+            <div class="entry-meta">
+              <span class="entry-index" aria-hidden="true">01</span>
+              <span class="entry-badge">Research Paper</span>
+              <span class="entry-date">LLM Evaluation &amp; Benchmarking</span>
+            </div>
+            <div class="entry-body">
               <h3>Modular LLM Scorer - LLM Evaluation Framework</h3>
-              <p class="education-date">Research Paper | LLM Evaluation & Benchmarking</p>
-              <ul class="responsibilities">
+              <ul class="responsibilities" role="list">
                 <li>Built a modular benchmarking framework for evaluating LLMs across reasoning, coding, and knowledge benchmarks.</li>
                 <li>Benchmarked models including Llama, Mistral, Qwen, DeepSeek, and Gemini using datasets such as GSM8K, MATH, SVAMP, HumanEval, MBPP, Natural Questions, TriviaQA, SQuAD, LogiQA, and ReClor.</li>
                 <li>Contributed to the literature review, methodology, results tables, and references.</li>
               </ul>
+              <div class="project-links">
+                <a href="https://github.com/ratnajeet00/Modular-LLM-Scorer" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                  GitHub
+                </a>
+              </div>
             </div>
-            <div class="education-item reveal-element delay-2">
+          </article>
+
+          <article class="entry reveal-element delay-2">
+            <div class="entry-meta">
+              <span class="entry-index" aria-hidden="true">02</span>
+              <span class="entry-badge">Research Project</span>
+              <span class="entry-date">Computer Vision &amp; AI</span>
+            </div>
+            <div class="entry-body">
               <h3>DIQA - No-Reference Image Quality Assessment Library</h3>
-              <p class="education-date">Research Project | Computer Vision & AI</p>
-              <ul class="responsibilities">
+              <ul class="responsibilities" role="list">
                 <li>Developed a Python-based library for NR-IQA with a unified API to predict image quality (MOS scores) across multiple datasets.</li>
                 <li>Built an XGBoost-based routing system to select the most accurate IQA model dynamically and created DIQATrainer to adapt models on custom data.</li>
               </ul>
             </div>
-            <div class="education-item reveal-element delay-3">
-              <h3>Research Contributor</h3>
-              <h4>RFID Attendance System Paper</h4>
-              <p class="education-date">January 2024 - March 2024 | Pune, India</p>
-              <ul class="responsibilities">
+          </article>
+
+          <article class="entry reveal-element delay-3">
+            <div class="entry-meta">
+              <span class="entry-index" aria-hidden="true">03</span>
+              <span class="entry-badge">Research Contributor</span>
+              <time class="entry-date">January 2024 – March 2024 · Pune, India</time>
+            </div>
+            <div class="entry-body">
+              <h3>RFID Attendance System Paper</h3>
+              <ul class="responsibilities" role="list">
                 <li>Authored and published research paper on RFID-based attendance management systems</li>
                 <li>Presented technical findings at regional tech conference with 100+ industry professionals</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills" class="section skills">
+        <div class="container">
+          <p class="section-label reveal-element"><span class="section-index">04</span> Skills</p>
+          <div class="section-header reveal-element delay-1">
+            <h2 id="skills-title">Technical Skills</h2>
+          </div>
+          <div class="skills-index">
+            <div class="skill-row reveal-element delay-2">
+              <h3 class="skill-cat">AI &amp; Machine Learning</h3>
+              <ul class="skill-items stagger-children" role="list">
+                <li class="skill-item stagger-item"><span class="skill-name">Machine Learning</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">Computer Vision</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">Python</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">XGBoost</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">NR-IQA / pyiqa</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">AI APIs</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-row reveal-element delay-2">
+              <h3 class="skill-cat">Programming Languages</h3>
+              <ul class="skill-items stagger-children" role="list">
+                <li class="skill-item stagger-item"><span class="skill-name">Python</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">JavaScript</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">Java</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">TypeScript</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">C++</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">C</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-row reveal-element delay-2">
+              <h3 class="skill-cat">Frameworks &amp; Libraries</h3>
+              <ul class="skill-items stagger-children" role="list">
+                <li class="skill-item stagger-item"><span class="skill-name">React.js</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">React Native</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">Node.js</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">Flask</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">Arduino</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-row reveal-element delay-2">
+              <h3 class="skill-cat">Databases</h3>
+              <ul class="skill-items stagger-children" role="list">
+                <li class="skill-item stagger-item"><span class="skill-name">SQL</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">MySQL</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">MongoDB</span></li>
+                <li class="skill-item stagger-item"><span class="skill-name">SQLite</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-row reveal-element delay-2">
+              <h3 class="skill-cat">Tools &amp; Certifications</h3>
+              <ul class="skill-tags stagger-children" role="list">
+                <li class="skill-tag stagger-item">Git</li>
+                <li class="skill-tag stagger-item">GitHub</li>
+                <li class="skill-tag stagger-item">VS Code</li>
+                <li class="skill-tag stagger-item">Linux</li>
+                <li class="skill-tag stagger-item">Java Certification</li>
+                <li class="skill-tag stagger-item">JavaScript Certification</li>
+                <li class="skill-tag stagger-item">CSS Certification</li>
+                <li class="skill-tag stagger-item">SQL Certification</li>
+                <li class="skill-tag stagger-item">Node.js Certification</li>
+                <li class="skill-tag stagger-item">Python &amp; ML (Kaggle)</li>
+                <li class="skill-tag stagger-item">Cybersecurity (LinkedIn)</li>
+              </ul>
+            </div>
+
+            <div class="skill-row reveal-element delay-2">
+              <h3 class="skill-cat">Interests</h3>
+              <ul class="skill-tags stagger-children" role="list">
+                <li class="skill-tag stagger-item">AI &amp; ML</li>
+                <li class="skill-tag stagger-item">Computer Vision</li>
+                <li class="skill-tag stagger-item">Home Automation</li>
+                <li class="skill-tag stagger-item">Robotics</li>
+                <li class="skill-tag stagger-item">Open-source Contributions</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Skills Section -->
-      <section id="skills" class="skills">
+      <!-- ================= EDUCATION ================= -->
+      <section id="education" class="section education">
         <div class="container">
-          <span class="section-label reveal-element">— 04 Skills</span>
+          <p class="section-label reveal-element"><span class="section-index">05</span> Education</p>
           <div class="section-header reveal-element delay-1">
-            <h2>Technical Skills</h2>
+            <h2 id="education-title">Education</h2>
           </div>
-          <div class="skills-content">
-            <div class="skill-category reveal-element delay-2">
-              <h3>AI & Machine Learning</h3>
-              <div class="skill-items stagger-children" data-stagger>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Machine Learning</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Computer Vision</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Python</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>XGBoost</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>NR-IQA / pyiqa</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>AI APIs</div></div>
-              </div>
+          <article class="entry reveal-element delay-2">
+            <div class="entry-meta">
+              <svg class="icon entry-icon" aria-hidden="true"><use href="#i-cap"></use></svg>
+              <time class="entry-date">June 2027</time>
             </div>
-
-            <div class="skill-category reveal-element delay-2">
-              <h3>Programming Languages</h3>
-              <div class="skill-items stagger-children" data-stagger>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Python</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>JavaScript</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Java</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>TypeScript</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>C++</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>C</div></div>
-              </div>
-            </div>
-
-            <div class="skill-category reveal-element delay-2">
-              <h3>Frameworks & Libraries</h3>
-              <div class="skill-items stagger-children" data-stagger>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>React.js</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>React Native</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Node.js</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Flask</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>Arduino</div></div>
-              </div>
-            </div>
-
-            <div class="skill-category reveal-element delay-2">
-              <h3>Databases</h3>
-              <div class="skill-items stagger-children" data-stagger>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>SQL</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>MySQL</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>MongoDB</div></div>
-                <div class="skill-item stagger-item"><div class="skill-name" data-hover>SQLite</div></div>
-              </div>
-            </div>
-
-            <div class="skill-category reveal-element delay-2">
-              <h3>Tools & Certifications</h3>
-              <div class="skill-tags stagger-children" data-stagger>
-                <span class="skill-tag stagger-item" data-hover>Git</span>
-                <span class="skill-tag stagger-item" data-hover>GitHub</span>
-                <span class="skill-tag stagger-item" data-hover>VS Code</span>
-                <span class="skill-tag stagger-item" data-hover>Linux</span>
-                <span class="skill-tag stagger-item" data-hover>Java Certification</span>
-                <span class="skill-tag stagger-item" data-hover>JavaScript Certification</span>
-                <span class="skill-tag stagger-item" data-hover>CSS Certification</span>
-                <span class="skill-tag stagger-item" data-hover>SQL Certification</span>
-                <span class="skill-tag stagger-item" data-hover>Node.js Certification</span>
-                <span class="skill-tag stagger-item" data-hover>Python & ML (Kaggle)</span>
-                <span class="skill-tag stagger-item" data-hover>Cybersecurity (LinkedIn)</span>
-              </div>
-            </div>
-
-            <div class="skill-category reveal-element delay-2">
-              <h3>Interests</h3>
-              <div class="skill-tags stagger-children" data-stagger>
-                <span class="skill-tag stagger-item" data-hover>AI & ML</span>
-                <span class="skill-tag stagger-item" data-hover>Computer Vision</span>
-                <span class="skill-tag stagger-item" data-hover>Home Automation</span>
-                <span class="skill-tag stagger-item" data-hover>Robotics</span>
-                <span class="skill-tag stagger-item" data-hover>Open-source Contributions</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Education Section -->
-      <section id="education" class="education">
-        <div class="container">
-          <span class="section-label reveal-element">— 05 Education</span>
-          <div class="section-header reveal-element delay-1">
-            <h2>Education</h2>
-          </div>
-          <div class="education-content">
-            <div class="education-item reveal-element delay-2">
+            <div class="entry-body">
               <h3>Bachelor of Technology in Computer Science Engineering</h3>
-              <h4>DES Pune University</h4>
-              <p class="education-date">June 2027</p>
+              <p class="entry-org">DES Pune University</p>
             </div>
-            <div class="education-item reveal-element delay-3">
+          </article>
+          <article class="entry reveal-element delay-3">
+            <div class="entry-meta">
+              <svg class="icon entry-icon" aria-hidden="true"><use href="#i-cap"></use></svg>
+              <time class="entry-date">June 2024</time>
+            </div>
+            <div class="entry-body">
               <h3>Diploma in Computer Technology</h3>
-              <h4>Sou Venutai Chavan Polytechnic</h4>
-              <p class="education-date">June 2024</p>
+              <p class="entry-org">Sou Venutai Chavan Polytechnic</p>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
-      <!-- Projects Section -->
-      <section id="projects" class="projects">
+      <!-- ================= PROJECTS ================= -->
+      <section id="projects" class="section projects">
         <div class="container">
-          <span class="section-label reveal-element">— 06 Projects</span>
+          <p class="section-label reveal-element"><span class="section-index">06</span> Projects</p>
           <div class="section-header reveal-element delay-1">
-            <h2>Projects</h2>
+            <h2 id="projects-title">Projects</h2>
           </div>
-          <div class="project-filters reveal-element delay-2">
-            <button class="filter-btn active" data-filter="all" data-hover>All</button>
-            <button class="filter-btn" data-filter="web" data-hover>Web Apps</button>
-            <button class="filter-btn" data-filter="mobile" data-hover>Mobile Apps</button>
-            <button class="filter-btn" data-filter="iot" data-hover>IoT</button>
+          <div class="project-filters reveal-element delay-2" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" data-filter="web" aria-pressed="false">Web Apps</button>
+            <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile Apps</button>
+            <button class="filter-btn" data-filter="iot" aria-pressed="false">IoT</button>
           </div>
-          <div class="projects-grid">
-            <div class="project-item reveal-element" data-category="web">
+          <ol class="project-list" role="list">
+            <li class="project-item reveal-element" data-category="web">
+              <span class="project-num" aria-hidden="true">01</span>
               <div class="project-info">
                 <h3>DIQA - No-Reference Image Quality Assessment Library</h3>
                 <p>Developed a Python-based library for NR-IQA with a unified API to predict image quality (MOS scores) across multiple datasets. Built an XGBoost-based routing system to select the most accurate IQA model dynamically.</p>
                 <div class="project-links">
-                  <a href="https://github.com/ratnajeet00" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://github.com/ratnajeet00" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                  </a>
                 </div>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>XGBoost</span>
-                  <span>pyiqa</span>
-                  <span>NR-IQA</span>
-                </div>
+                <ul class="project-tags">
+                  <li>Python</li>
+                  <li>XGBoost</li>
+                  <li>pyiqa</li>
+                  <li>NR-IQA</li>
+                </ul>
               </div>
-            </div>
+            </li>
 
-            <div class="project-item reveal-element" data-category="web">
+            <li class="project-item reveal-element" data-category="web">
+              <span class="project-num" aria-hidden="true">02</span>
               <div class="project-info">
                 <h3>Modular LLM Scorer</h3>
                 <p>Modular benchmarking framework for evaluating LLMs across reasoning, coding, and knowledge benchmarks. Benchmarked Llama, Mistral, Qwen, DeepSeek, and Gemini using datasets including GSM8K, MATH, SVAMP, HumanEval, MBPP, Natural Questions, TriviaQA, SQuAD, LogiQA, and ReClor.</p>
-                <div class="project-tags">
-                  <span>Python</span>
-                  <span>LLMs</span>
-                  <span>Evaluation</span>
-                  <span>Benchmarking</span>
+                <div class="project-links">
+                  <a href="https://github.com/ratnajeet00/Modular-LLM-Scorer" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                  </a>
                 </div>
+                <ul class="project-tags">
+                  <li>Python</li>
+                  <li>LLMs</li>
+                  <li>Evaluation</li>
+                  <li>Benchmarking</li>
+                </ul>
               </div>
-            </div>
+            </li>
 
-            <div class="project-item reveal-element" data-category="web">
+            <li class="project-item reveal-element" data-category="web">
+              <span class="project-num" aria-hidden="true">03</span>
               <div class="project-info">
                 <h3>Open Anim</h3>
                 <p>Web application that generates Manim animations from natural language using an AI API. Reduced animation creation time by 90% for mathematical education videos.</p>
                 <div class="project-links">
-                  <a href="https://openanim.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                  <a href="https://github.com/ratnajeet00/automanim" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://openanim.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                    Live Demo
+                  </a>
                 </div>
-                <div class="project-tags">
-                  <span>Flask</span>
-                  <span>Python</span>
-                  <span>Groq API</span>
-                </div>
+                <ul class="project-tags">
+                  <li>Flask</li>
+                  <li>Python</li>
+                  <li>Groq API</li>
+                </ul>
               </div>
-            </div>
+            </li>
 
-            <div class="project-item reveal-element" data-category="mobile">
+            <li class="project-item reveal-element" data-category="mobile">
+              <span class="project-num" aria-hidden="true">04</span>
               <div class="project-info">
-                <h3>Visitor Entry & Approval System</h3>
+                <h3>Visitor Entry &amp; Approval System</h3>
                 <p>Android application for secure visitor registration with Room database backend. Implemented real-time notifications and approval workflows, improving entry processing speed by 60%.</p>
                 <div class="project-links">
-                  <a href="https://github.com/ratnajeet00/visitor-approval" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://github.com/ratnajeet00/Visitor-application" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                  </a>
                 </div>
-                <div class="project-tags">
-                  <span>Android</span>
-                  <span>Java</span>
-                  <span>Room DB</span>
-                </div>
+                <ul class="project-tags">
+                  <li>Android</li>
+                  <li>Java</li>
+                  <li>Room DB</li>
+                </ul>
               </div>
-            </div>
+            </li>
 
-            <div class="project-item reveal-element" data-category="iot">
+            <li class="project-item reveal-element" data-category="iot">
+              <span class="project-num" aria-hidden="true">05</span>
               <div class="project-info">
                 <h3>Smart Attendance System</h3>
                 <p>Arduino-based RFID attendance system with ESP8266 connectivity and LCD display. Achieved 95% accuracy in RFID scanning and eliminated manual attendance logging.</p>
                 <div class="project-links">
-                  <a href="https://github.com/ratnajeet00/smart-attendance" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://github.com/ratnajeet00/RFID-based-Attendance-system" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                  </a>
                 </div>
-                <div class="project-tags">
-                  <span>Arduino</span>
-                  <span>IoT</span>
-                  <span>RFID</span>
-                </div>
+                <ul class="project-tags">
+                  <li>Arduino</li>
+                  <li>IoT</li>
+                  <li>RFID</li>
+                </ul>
               </div>
-            </div>
+            </li>
 
-            <div class="project-item reveal-element" data-category="mobile">
+            <li class="project-item reveal-element" data-category="mobile">
+              <span class="project-num" aria-hidden="true">06</span>
               <div class="project-info">
-                <h3>Inventory & Order Management App</h3>
+                <h3>Inventory &amp; Order Management App</h3>
                 <p>React Native application to manage chemical inventory and streamline order flow. Increased order fulfilment efficiency by 65% through dynamic UI and optimized data handling.</p>
                 <div class="project-links">
-                  <a href="https://github.com/ratnajeet00/inventory-management" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://github.com/ratnajeet00/sujalam-chemicals" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                  </a>
                 </div>
-                <div class="project-tags">
-                  <span>React Native</span>
-                  <span>JavaScript</span>
-                  <span>Mobile</span>
-                </div>
+                <ul class="project-tags">
+                  <li>React Native</li>
+                  <li>JavaScript</li>
+                  <li>Mobile</li>
+                </ul>
               </div>
-            </div>
-            
-            <div class="project-item reveal-element" data-category="web">
+            </li>
+
+            <li class="project-item reveal-element" data-category="web">
+              <span class="project-num" aria-hidden="true">07</span>
               <div class="project-info">
                 <h3>Attendance Dashboard UI</h3>
                 <p>Responsive interface using Tailwind CSS, JavaScript, and HTML for parent-teacher attendance tracking. Enhanced accessibility by providing real-time student attendance updates.</p>
                 <div class="project-links">
-                  <a href="https://github.com/ratnajeet00/attendance-dashboard" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://github.com/ratnajeet00/Attendace-Front-End" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                  </a>
                 </div>
-                <div class="project-tags">
-                  <span>Tailwind CSS</span>
-                  <span>JavaScript</span>
-                  <span>HTML</span>
-                </div>
+                <ul class="project-tags">
+                  <li>Tailwind CSS</li>
+                  <li>JavaScript</li>
+                  <li>HTML</li>
+                </ul>
               </div>
-            </div>
-            
-            <div class="project-item reveal-element" data-category="iot">
+            </li>
+
+            <li class="project-item reveal-element" data-category="iot">
+              <span class="project-num" aria-hidden="true">08</span>
               <div class="project-info">
                 <h3>IoT-based Smart Light Switch</h3>
                 <p>Integrated Alexa-controlled smart switch using Arduino IoT Cloud. Enabled voice-activated home automation, reducing manual switch usage by 85%.</p>
                 <div class="project-links">
-                  <a href="https://github.com/ratnajeet00/smart-light" target="_blank" rel="noopener noreferrer" class="btn secondary-btn" data-hover><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://github.com/ratnajeet00/IOT-based-light-Switch" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                  </a>
                 </div>
-                <div class="project-tags">
-                  <span>Arduino IoT</span>
-                  <span>Alexa</span>
-                  <span>Home Automation</span>
-                </div>
+                <ul class="project-tags">
+                  <li>Arduino IoT</li>
+                  <li>Alexa</li>
+                  <li>Home Automation</li>
+                </ul>
               </div>
-            </div>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -562,21 +672,30 @@
           <span>Problem Solver</span>
         </div>
       </div>
-
     </main>
 
     <footer>
       <div class="container">
-        <div class="footer-links">
-          <a href="#home" data-hover>Home</a>
-          <a href="#about" data-hover>About</a>
-          <a href="#projects" data-hover>Projects</a>
-          <a href="https://github.com/ratnajeet00" target="_blank" rel="noopener noreferrer" data-hover>GitHub</a>
-          <a href="https://www.linkedin.com/in/ratnajeet-patil-770b4a24a/" target="_blank" rel="noopener noreferrer" data-hover>LinkedIn</a>
+        <div class="footer-cta reveal-element">
+          <p class="footer-kicker">Get in touch</p>
+          <a class="footer-email" href="mailto:ratnajeetpatil64@gmail.com">
+            ratnajeetpatil64@gmail.com
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
         </div>
-        <p>
-          &copy; <span id="current-year"></span> Ratnajeet Patil — Built with precision.
-        </p>
+        <div class="footer-rule" aria-hidden="true"></div>
+        <div class="footer-bottom">
+          <nav class="footer-links" aria-label="Footer">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="https://github.com/ratnajeet00" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/ratnajeet-patil-770b4a24a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </nav>
+          <p class="footer-colophon">
+            &copy; <span id="current-year"></span> Ratnajeet Patil — Built with precision.
+          </p>
+        </div>
       </div>
     </footer>
 
@@ -720,6 +839,11 @@
 
     <!-- Main JS -->
     <script src="js/main.js"></script>
-
+    <!-- Safety net: if main.js fails to load/execute, force final visible state -->
+    <script>
+      setTimeout(function () {
+        if (!window.__portfolioReady) document.documentElement.classList.add('no-anim');
+      }, 2500);
+    </script>
   </body>
 </html>

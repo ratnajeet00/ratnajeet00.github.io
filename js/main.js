@@ -1,34 +1,39 @@
-// ============================================
-// RATNAJEET PATIL — DARK MINIMAL PORTFOLIO
-// Premium Animation Engine — GSAP + Custom Cursor
-// ============================================
+// ============================================================
+// RATNAJEET PATIL — EDITORIAL PORTFOLIO
+// Animations (GSAP + CSS fallback) · theme · nav · filters
+// ============================================================
+
+// Flag for the no-anim safety net in CSS (if this file never runs)
+window.__portfolioReady = true;
 
 document.addEventListener('DOMContentLoaded', function () {
-    const body = document.body;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    'use strict';
+
+    var body = document.body;
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ── Footer year ──
-    const yearElement = document.getElementById('current-year');
+    var yearElement = document.getElementById('current-year');
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
 
-    // ── Theme toggle (matte light/dark) ──
-    const themeToggle = document.getElementById('theme-toggle');
+    // ── Theme toggle (light/dark) ──
+    var themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
-        const savedTheme = localStorage.getItem('theme');
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        let theme = savedTheme || (systemDark ? 'dark' : 'light');
+        var savedTheme = localStorage.getItem('theme');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme || (systemDark ? 'dark' : 'light');
 
         function applyTheme(t) {
             document.documentElement.setAttribute('data-theme', t);
-            const icon = themeToggle.querySelector('i');
-            if (icon) {
-                icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-            }
-            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            themeToggle.setAttribute(
+                'aria-label',
+                t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+            );
+            var metaTheme = document.querySelector('meta[name="theme-color"]');
             if (metaTheme) {
-                metaTheme.setAttribute('content', t === 'dark' ? '#121216' : '#f2f1ee');
+                metaTheme.setAttribute('content', t === 'dark' ? '#121216' : '#f3f1ec');
             }
         }
 
@@ -41,59 +46,65 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ── Register GSAP Plugins ──
+    // ── Register GSAP plugins ──
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
-        // Set default GSAP ease for entire project
         gsap.defaults({ ease: 'power2.out' });
     }
 
     // ============================================
     // PAGE LOADER
     // ============================================
-    const loader = document.getElementById('loader');
+    var loader = document.getElementById('loader');
+    var heroTitle = document.getElementById('hero-heading');
+
+    function revealHeroTitle() {
+        if (heroTitle) heroTitle.classList.add('revealed');
+    }
 
     if (loader && !prefersReducedMotion) {
+        body.style.overflow = 'hidden';
+
         setTimeout(function () {
             loader.classList.add('reveal');
         }, 80);
 
+        // Reveal content as the loader slides away (avoids a blank beat)
         setTimeout(function () {
             loader.classList.add('loaded');
             body.style.overflow = '';
-        }, 800);
-
-        setTimeout(function () {
-            loader.remove();
+            revealHeroTitle();
             initAnimations();
-            // Refresh scroll positions after loader is gone
             if (typeof ScrollTrigger !== 'undefined') {
                 ScrollTrigger.refresh();
             }
-        }, 1300);
+        }, 800);
+
+        // Remove only after the slide-up transition (0.65s) has finished
+        setTimeout(function () {
+            loader.remove();
+        }, 1500);
     } else {
         if (loader) loader.remove();
         body.style.overflow = '';
+        revealHeroTitle();
         initAnimations();
     }
 
     // ============================================
-    // NAVBAR — Auto-hide + Scroll Background
+    // NAVBAR — auto-hide + scroll background + progress
     // ============================================
     var navbar = document.getElementById('navbar');
     var siteHeader = document.getElementById('site-header');
+    var progressBar = document.getElementById('scroll-progress-bar');
     var lastScrollY = 0;
     var ticking = false;
 
-    function handleNavbar() {
+    function handleScrollUI() {
         var currentScrollY = window.scrollY;
 
         if (navbar) {
-            if (currentScrollY > 60) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            navbar.classList.toggle('scrolled', currentScrollY > 60);
         }
 
         if (siteHeader) {
@@ -104,13 +115,22 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
+        if (progressBar) {
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - window.innerHeight;
+            var p = max > 0 ? Math.min(currentScrollY / max, 1) : 0;
+            progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        }
+
+        updateActiveNav();
+
         lastScrollY = currentScrollY;
         ticking = false;
     }
 
     window.addEventListener('scroll', function () {
         if (!ticking) {
-            requestAnimationFrame(handleNavbar);
+            requestAnimationFrame(handleScrollUI);
             ticking = true;
         }
     });
@@ -122,51 +142,72 @@ document.addEventListener('DOMContentLoaded', function () {
     var mobileMenu = document.getElementById('mobile-menu');
     var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
+    function setMenu(open) {
+        if (!hamburger || !mobileMenu) return;
+        hamburger.classList.toggle('active', open);
+        mobileMenu.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        // Keep the header (logo + close button) above the overlay
+        if (siteHeader) siteHeader.classList.toggle('menu-open', open);
+        body.style.overflow = open ? 'hidden' : '';
+    }
+
     if (hamburger && mobileMenu) {
         hamburger.addEventListener('click', function () {
-            hamburger.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-
-            if (mobileMenu.classList.contains('active')) {
-                body.style.overflow = 'hidden';
-            } else {
-                body.style.overflow = '';
-            }
+            setMenu(!mobileMenu.classList.contains('active'));
         });
 
         mobileNavLinks.forEach(function (link) {
             link.addEventListener('click', function () {
-                hamburger.classList.remove('active');
-                mobileMenu.classList.remove('active');
-                body.style.overflow = '';
+                setMenu(false);
             });
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                setMenu(false);
+                hamburger.focus();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 940 && mobileMenu.classList.contains('active')) {
+                setMenu(false);
+            }
         });
     }
 
     // ============================================
-    // ACTIVE NAV LINK HIGHLIGHTING
+    // ACTIVE NAV LINK HIGHLIGHTING (scroll spy)
     // ============================================
-    var sections = document.querySelectorAll('section[id]');
+    // Position-based spy: ratio-based observers never reach their threshold
+    // on sections taller than the viewport, so scroll position is used.
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
     var navLinks = document.querySelectorAll('#navbar ul li a');
+    var currentSectionId = '';
 
-    var sectionObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                var id = entry.target.getAttribute('id');
-                navLinks.forEach(function (link) {
-                    link.classList.remove('current');
-                    if (link.getAttribute('href') === '#' + id) {
-                        link.classList.add('current');
-                    }
-                });
-                updatePageTitleForSection(id);
+    function updateActiveNav() {
+        if (!sections.length) return;
+        var probe = window.scrollY + 140;
+        var activeId = sections[0].id;
+
+        for (var i = 0; i < sections.length; i++) {
+            if (sections[i].offsetTop <= probe) {
+                activeId = sections[i].id;
+            } else {
+                break;
             }
-        });
-    }, { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' });
+        }
 
-    sections.forEach(function (section) {
-        sectionObserver.observe(section);
-    });
+        if (activeId === currentSectionId) return;
+        currentSectionId = activeId;
+
+        navLinks.forEach(function (link) {
+            link.classList.toggle('current', link.getAttribute('href') === '#' + activeId);
+        });
+        updatePageTitleForSection(activeId);
+    }
 
     function updatePageTitleForSection(sectionId) {
         var baseName = 'Ratnajeet Patil';
@@ -193,8 +234,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            filterBtns.forEach(function (b) { b.classList.remove('active'); });
+            filterBtns.forEach(function (b) {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
 
             var filterValue = btn.getAttribute('data-filter');
             var visibleIndex = 0;
@@ -204,20 +249,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 if (typeof gsap !== 'undefined') {
                     if (shouldShow) {
-                        item.style.display = 'block';
+                        item.style.display = ''; // restore CSS grid layout
                         gsap.fromTo(item,
-                            { opacity: 0, y: 15 },
-                            { opacity: 1, y: 0, duration: 0.35, delay: visibleIndex * 0.04 }
+                            { opacity: 0, y: 14 },
+                            {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.35,
+                                delay: visibleIndex * 0.04,
+                                overwrite: 'auto'
+                            }
                         );
                         visibleIndex++;
                     } else {
                         gsap.to(item, {
-                            opacity: 0, y: 10, duration: 0.2,
+                            opacity: 0,
+                            y: 10,
+                            duration: 0.2,
+                            overwrite: 'auto',
                             onComplete: function () { item.style.display = 'none'; }
                         });
                     }
                 } else {
-                    item.style.display = shouldShow ? 'block' : 'none';
+                    item.style.display = shouldShow ? '' : 'none';
                     item.style.opacity = shouldShow ? '1' : '0';
                 }
             });
@@ -236,7 +290,13 @@ document.addEventListener('DOMContentLoaded', function () {
             if (target) {
                 e.preventDefault();
                 var offsetTop = target.offsetTop - 80;
-                window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+                if (history.pushState) {
+                    history.pushState(null, null, href);
+                }
             }
         });
     });
@@ -246,16 +306,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // ============================================
     function initAnimations() {
         if (prefersReducedMotion) {
-            document.querySelectorAll('.reveal-element').forEach(function (el) {
-                el.classList.add('revealed');
-            });
-            document.querySelectorAll('.stagger-children').forEach(function (el) {
+            document.querySelectorAll('.reveal-element, .stagger-children').forEach(function (el) {
                 el.classList.add('revealed');
             });
             return;
         }
-
-        initHeroTextReveal();
 
         if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
             initGSAPAnimations();
@@ -265,182 +320,52 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ============================================
-    // HERO TEXT REVEAL
-    // ============================================
-    function initHeroTextReveal() {
-        var heroHeading = document.getElementById('hero-heading');
-        if (!heroHeading) return;
-
-        var text = heroHeading.textContent;
-        var words = text.split(' ');
-
-        heroHeading.innerHTML = '';
-
-        words.forEach(function (word, index) {
-            var wrapper = document.createElement('span');
-            wrapper.className = 'word-wrapper';
-
-            var wordSpan = document.createElement('span');
-            wordSpan.className = 'word';
-            wordSpan.textContent = word;
-
-            wrapper.appendChild(wordSpan);
-            heroHeading.appendChild(wrapper);
-
-            if (index < words.length - 1) {
-                heroHeading.appendChild(document.createTextNode(' '));
-            }
-
-            setTimeout(function () {
-                wordSpan.classList.add('revealed');
-            }, 150 + index * 80);
-        });
-
-        // Also animate the subtitle and paragraph
-        var heroH2 = document.querySelector('.hero-content h2');
-        var heroP = document.querySelector('.hero-content p');
-        var heroCTA = document.querySelector('.cta-buttons');
-        var heroSocial = document.querySelector('.social-icons');
-
-        if (typeof gsap !== 'undefined') {
-            var heroTimeline = gsap.timeline({ delay: 0.3 });
-
-            if (heroH2) {
-                heroTimeline.fromTo(heroH2,
-                    { opacity: 0, y: 10 },
-                    { opacity: 0.45, y: 0, duration: 0.5 },
-                    0
-                );
-            }
-            if (heroP) {
-                heroTimeline.fromTo(heroP,
-                    { opacity: 0, y: 10 },
-                    { opacity: 0.5, y: 0, duration: 0.5 },
-                    0.1
-                );
-            }
-            if (heroCTA) {
-                heroTimeline.fromTo(heroCTA,
-                    { opacity: 0, y: 10 },
-                    { opacity: 1, y: 0, duration: 0.5 },
-                    0.15
-                );
-            }
-            if (heroSocial) {
-                heroTimeline.fromTo(heroSocial,
-                    { opacity: 0, y: 10 },
-                    { opacity: 1, y: 0, duration: 0.5 },
-                    0.2
-                );
-            }
-        }
-    }
-
-    // ============================================
     // GSAP SCROLL ANIMATIONS
     // ============================================
-    function initGSAPAnimations() {
+    function delayFromClass(el) {
+        if (el.classList.contains('delay-4')) return 0.32;
+        if (el.classList.contains('delay-3')) return 0.24;
+        if (el.classList.contains('delay-2')) return 0.16;
+        if (el.classList.contains('delay-1')) return 0.08;
+        return 0;
+    }
 
-        // ── Section reveal elements — smooth fade + slide ──
+    function initGSAPAnimations() {
+        // GSAP drives inline styles — silence the CSS transitions that would
+        // otherwise lag behind (and double up on) the tween values.
+        document.documentElement.classList.add('gsap-anim');
+
+        // ── Reveal elements — fade + slide (hero uses its delay classes) ──
         gsap.utils.toArray('.reveal-element').forEach(function (el) {
             gsap.fromTo(el,
-                { y: 20, opacity: 0 },
+                { y: 24, opacity: 0 },
                 {
                     y: 0,
                     opacity: 1,
-                    duration: 0.5,
+                    duration: 0.6,
+                    delay: delayFromClass(el),
                     scrollTrigger: {
                         trigger: el,
-                        start: 'top 92%',
+                        start: 'top 93%',
                         toggleActions: 'play none none none'
                     }
                 }
             );
         });
 
-        // ── Stagger children (skill tags, etc.) ──
+        // ── Stagger children (skill chips) ──
         gsap.utils.toArray('.stagger-children').forEach(function (container) {
-            var items = container.querySelectorAll('.stagger-item');
-
-            gsap.fromTo(items,
-                { y: 12, opacity: 0 },
+            gsap.fromTo(
+                container.querySelectorAll('.stagger-item'),
+                { y: 14, opacity: 0 },
                 {
                     y: 0,
                     opacity: 1,
-                    duration: 0.35,
+                    duration: 0.45,
                     stagger: 0.03,
                     scrollTrigger: {
                         trigger: container,
-                        start: 'top 92%',
-                        toggleActions: 'play none none none'
-                    }
-                }
-            );
-        });
-
-        // ── Project items ──
-        gsap.utils.toArray('.project-item').forEach(function (item, index) {
-            gsap.fromTo(item,
-                { y: 16, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.4,
-                    delay: index * 0.03,
-                    scrollTrigger: {
-                        trigger: item,
-                        start: 'top 94%',
-                        toggleActions: 'play none none none'
-                    }
-                }
-            );
-        });
-
-        // ── Timeline items ──
-        gsap.utils.toArray('.timeline-item').forEach(function (item) {
-            gsap.fromTo(item,
-                { x: -16, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.45,
-                    scrollTrigger: {
-                        trigger: item,
-                        start: 'top 92%',
-                        toggleActions: 'play none none none'
-                    }
-                }
-            );
-        });
-
-        // ── Education items ──
-        gsap.utils.toArray('.education-item').forEach(function (item) {
-            gsap.fromTo(item,
-                { y: 12, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.4,
-                    scrollTrigger: {
-                        trigger: item,
-                        start: 'top 92%',
-                        toggleActions: 'play none none none'
-                    }
-                }
-            );
-        });
-
-        // ── Accent lines ──
-        gsap.utils.toArray('.accent-line').forEach(function (line) {
-            gsap.fromTo(line,
-                { scaleX: 0, opacity: 0 },
-                {
-                    scaleX: 1,
-                    opacity: 1,
-                    duration: 0.4,
-                    scrollTrigger: {
-                        trigger: line,
-                        start: 'top 94%',
+                        start: 'top 93%',
                         toggleActions: 'play none none none'
                     }
                 }
@@ -457,20 +382,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 scrollTrigger: {
                     trigger: '.hero',
                     start: 'top top',
-                    end: '20% top',
+                    end: '15% top',
                     scrub: true
                 }
-            });
-        }
-
-        // ── Marquee ──
-        var marqueeInner = document.querySelector('.marquee-inner');
-        if (marqueeInner) {
-            gsap.to(marqueeInner, {
-                x: '-50%',
-                ease: 'none',
-                duration: 25,
-                repeat: -1
             });
         }
 
@@ -478,8 +392,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var heroContent = document.querySelector('.hero-content');
         if (heroContent) {
             gsap.to(heroContent, {
-                y: -80,
-                opacity: 0.2,
+                y: -70,
+                opacity: 0.25,
                 ease: 'none',
                 scrollTrigger: {
                     trigger: '.hero',
@@ -489,34 +403,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
         }
-
-        // ── Section labels subtle slide ──
-        gsap.utils.toArray('.section-label').forEach(function (label) {
-            gsap.fromTo(label,
-                { x: -10, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.4,
-                    scrollTrigger: {
-                        trigger: label,
-                        start: 'top 94%',
-                        toggleActions: 'play none none none'
-                    }
-                }
-            );
-        });
-
-        // ── Smooth Section Snapping ──
-        // This will softly glide to the nearest section after you stop scrolling
-        ScrollTrigger.create({
-            snap: {
-                snapTo: "section[id]", 
-                duration: { min: 0.4, max: 0.8 }, 
-                delay: 0.15, // Wait a tiny bit after scrolling stops before snapping
-                ease: "power2.inOut"
-            }
-        });
     }
 
     // ============================================
@@ -532,39 +418,16 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-        document.querySelectorAll('.reveal-element').forEach(function (el) {
-            revealObserver.observe(el);
-        });
-
-        document.querySelectorAll('.stagger-children').forEach(function (el) {
+        document.querySelectorAll('.reveal-element, .stagger-children').forEach(function (el) {
             revealObserver.observe(el);
         });
     }
 
-    // ============================================
-    // SEO — Structured Data + Canonical
-    // ============================================
-    function updateCanonicalUrl(sectionId) {
-        var baseUrl = window.location.href.split('#')[0];
-        var newUrl = sectionId ? baseUrl + '#' + sectionId : baseUrl;
-
-        var canonicalLink = document.querySelector('link[rel="canonical"]');
-        if (!canonicalLink) {
-            canonicalLink = document.createElement('link');
-            canonicalLink.rel = 'canonical';
-            document.head.appendChild(canonicalLink);
-        }
-
-        canonicalLink.href = newUrl;
-
-        if (history.pushState && sectionId) {
-            history.pushState(null, null, '#' + sectionId);
-        }
-    }
-
-    // Call on initial hash
+    // ── Initial state: hash first, then position-based spy ──
     var initialSection = window.location.hash ? window.location.hash.substring(1) : '';
     if (initialSection) {
         updatePageTitleForSection(initialSection);
+        currentSectionId = initialSection;
     }
+    updateActiveNav();
 });
