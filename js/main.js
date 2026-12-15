@@ -18,6 +18,23 @@ document.addEventListener('DOMContentLoaded', function () {
         yearElement.textContent = new Date().getFullYear();
     }
 
+    // ── Local time in Pune (IST) ──
+    var localTime = document.getElementById('local-time');
+    if (localTime) {
+        var istClock = new Intl.DateTimeFormat('en-GB', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+            timeZone: 'Asia/Kolkata'
+        });
+        var tickClock = function () {
+            localTime.textContent = istClock.format(new Date());
+            localTime.setAttribute('datetime', new Date().toISOString());
+        };
+        tickClock();
+        window.setInterval(tickClock, 30000);
+    }
+
     // ── Theme toggle (light/dark) ──
     var themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
@@ -97,6 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var navbar = document.getElementById('navbar');
     var siteHeader = document.getElementById('site-header');
     var progressBar = document.getElementById('scroll-progress-bar');
+    var toTop = document.getElementById('to-top');
     var lastScrollY = 0;
     var ticking = false;
 
@@ -113,6 +131,10 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 siteHeader.classList.remove('nav-hidden');
             }
+        }
+
+        if (toTop) {
+            toTop.classList.toggle('visible', currentScrollY > 600);
         }
 
         if (progressBar) {
@@ -134,6 +156,16 @@ document.addEventListener('DOMContentLoaded', function () {
             ticking = true;
         }
     });
+
+    // ── Back to top ──
+    if (toTop) {
+        toTop.addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+        });
+    }
 
     // ============================================
     // MOBILE MENU
@@ -204,7 +236,13 @@ document.addEventListener('DOMContentLoaded', function () {
         currentSectionId = activeId;
 
         navLinks.forEach(function (link) {
-            link.classList.toggle('current', link.getAttribute('href') === '#' + activeId);
+            var isActive = link.getAttribute('href') === '#' + activeId;
+            link.classList.toggle('current', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
         });
         updatePageTitleForSection(activeId);
     }

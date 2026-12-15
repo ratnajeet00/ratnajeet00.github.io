@@ -56,6 +56,9 @@
     --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
     --container: 1240px;
     --gutter: clamp(20px, 5vw, 56px);
+    --header-h: 96px;
+    --radius: 2px;
+    --shadow-soft: 0 24px 60px -40px rgba(0, 0, 0, 0.65);
 }
 
 /* --- Reset --- */
@@ -69,9 +72,10 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: var(--header-h);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--border-strong) transparent;
 }
 
 body {
@@ -81,7 +85,24 @@ body {
     color: var(--text);
     background-color: var(--bg);
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+/* Balanced wrapping keeps display headings from leaving a single orphan word */
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+    text-wrap: pretty;
 }
 
 a {
@@ -268,6 +289,7 @@ header.menu-open {
     backdrop-filter: blur(18px) saturate(1.3);
     -webkit-backdrop-filter: blur(18px) saturate(1.3);
     border-bottom-color: var(--border);
+    box-shadow: var(--shadow-soft);
 }
 
 .nav-inner {
@@ -316,7 +338,7 @@ header.menu-open {
     color: var(--text);
 }
 
-#navbar ul li a.current::after {
+#navbar ul li a::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -324,6 +346,15 @@ header.menu-open {
     width: 100%;
     height: 1px;
     background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s var(--ease-out);
+}
+
+#navbar ul li a:hover::after,
+#navbar ul li a:focus-visible::after,
+#navbar ul li a.current::after {
+    transform: scaleX(1);
 }
 
 /* Nav actions */
@@ -354,6 +385,14 @@ header.menu-open {
 
 .theme-toggle .icon-moon {
     display: none;
+}
+
+.theme-toggle .icon {
+    transition: transform 0.5s var(--ease-out);
+}
+
+.theme-toggle:hover .icon {
+    transform: rotate(20deg);
 }
 
 :root[data-theme="light"] .theme-toggle .icon-sun {
@@ -516,6 +555,11 @@ header.menu-open {
 
 .section-header {
     margin-bottom: clamp(40px, 6vw, 72px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
 }
 
 .section-header h2 {
@@ -525,6 +569,26 @@ header.menu-open {
     letter-spacing: -0.02em;
     line-height: 1.06;
     color: var(--text);
+}
+
+.section-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+    padding-bottom: 0.45em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.section-meta::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--border-strong);
 }
 
 /* ============ HERO ============ */
@@ -596,6 +660,10 @@ header.menu-open {
     color: var(--text-3);
 }
 
+.eyebrow-loc {
+    white-space: nowrap;
+}
+
 @keyframes pulse {
     0%, 100% { box-shadow: 0 0 0 4px var(--accent-soft); }
     50% { box-shadow: 0 0 0 7px transparent; }
@@ -639,6 +707,7 @@ header.menu-open {
 .hero-title em {
     font-style: italic;
     font-weight: 700;
+    color: var(--accent);
 }
 
 .hero-lede {
@@ -646,7 +715,33 @@ header.menu-open {
     line-height: 1.75;
     color: var(--text-2);
     max-width: 46ch;
-    margin-bottom: 38px;
+    margin-bottom: 26px;
+}
+
+/* Availability pill — the one status a recruiter should not have to hunt for */
+.hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    color: var(--text-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 9px 15px;
+    margin-bottom: 32px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    flex-shrink: 0;
 }
 
 /* CTA buttons */
@@ -675,6 +770,10 @@ header.menu-open {
 .btn .icon {
     font-size: 14px;
     transition: transform 0.35s var(--ease-out);
+}
+
+.btn:active {
+    transform: translateY(0);
 }
 
 .btn-primary {
@@ -756,6 +855,7 @@ header.menu-open {
 
 .portrait-frame img {
     width: 100%;
+    height: auto;
     aspect-ratio: 1;
     object-fit: cover;
     filter: grayscale(1) contrast(1.04);
@@ -982,6 +1082,27 @@ header.menu-open {
     gap: clamp(24px, 4vw, 64px);
     padding-block: clamp(32px, 4vw, 52px);
     border-top: 1px solid var(--border);
+    position: relative;
+}
+
+/* Hairline turns vermilion on hover — motion without layout shift */
+.entry::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease-out);
+    pointer-events: none;
+}
+
+.entry:hover::after,
+.entry:focus-within::after {
+    transform: scaleX(1);
 }
 
 .container > .entry:last-child {
@@ -1046,7 +1167,8 @@ header.menu-open {
     transition: color 0.3s ease;
 }
 
-.entry:hover .entry-body h3 {
+.entry:hover .entry-body h3,
+.entry:focus-within .entry-body h3 {
     color: var(--accent);
 }
 
@@ -1180,6 +1302,29 @@ header.menu-open {
     padding-block: clamp(30px, 3.5vw, 46px);
     border-bottom: 1px solid var(--border);
     transition: background 0.35s ease;
+    position: relative;
+}
+
+/* Corner mark on hover — echoes the portrait frame, no icon font needed */
+.project-item::after {
+    content: '';
+    position: absolute;
+    top: clamp(30px, 3.5vw, 46px);
+    right: 4px;
+    width: 12px;
+    height: 12px;
+    border-top: 1.5px solid var(--accent);
+    border-right: 1.5px solid var(--accent);
+    opacity: 0;
+    transform: translate(-6px, 6px);
+    transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+    pointer-events: none;
+}
+
+.project-item:hover::after,
+.project-item:focus-within::after {
+    opacity: 1;
+    transform: translate(0, 0);
 }
 
 .project-item:hover {
@@ -1195,7 +1340,8 @@ header.menu-open {
     transition: color 0.3s ease;
 }
 
-.project-item:hover .project-num {
+.project-item:hover .project-num,
+.project-item:focus-within .project-num {
     color: var(--accent);
 }
 
@@ -1210,7 +1356,8 @@ header.menu-open {
     transition: color 0.3s ease;
 }
 
-.project-item:hover .project-info h3 {
+.project-item:hover .project-info h3,
+.project-item:focus-within .project-info h3 {
     color: var(--accent);
 }
 
@@ -1356,6 +1503,37 @@ footer {
     transform: translate(4px, -4px);
 }
 
+.footer-meta {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+    flex-wrap: wrap;
+    margin-top: 30px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-3);
+}
+
+.footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-2);
+}
+
+.footer-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-time time {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
 .footer-rule {
     height: 1px;
     background: var(--border);
@@ -1394,6 +1572,41 @@ footer {
     font-size: 11px;
     letter-spacing: 0.04em;
     color: var(--text-3);
+}
+
+/* ============ BACK TO TOP ============ */
+.to-top {
+    position: fixed;
+    right: clamp(16px, 3vw, 30px);
+    bottom: clamp(16px, 3vw, 30px);
+    z-index: 90;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: var(--text);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s var(--ease-out),
+        visibility 0.3s, color 0.3s ease, border-color 0.3s ease;
+}
+
+.to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.to-top:hover {
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 /* ============ REVEAL ANIMATIONS ============ */
@@ -1565,6 +1778,14 @@ footer {
         padding-top: 0;
     }
 
+    /* Corner mark stays visible on touch (no hover to reveal it) */
+    .project-item::after {
+        top: 22px;
+        right: 22px;
+        opacity: 1;
+        transform: none;
+    }
+
     .metric {
         padding: 16px 14px;
     }
@@ -1662,6 +1883,20 @@ footer {
         font-size: clamp(2.9rem, 13.5vw, 4.4rem);
     }
 
+    .hero-status {
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        padding: 8px 12px;
+    }
+
+    .eyebrow-sep {
+        display: none;
+    }
+
+    .eyebrow-loc {
+        margin-left: 19px;
+    }
+
     .cta-buttons {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1721,6 +1956,21 @@ footer {
     }
 }
 
+/* ============ TOUCH / NO-HOVER ============ */
+@media (hover: none) {
+    .project-item::after {
+        opacity: 1;
+        transform: none;
+    }
+
+    .btn:hover,
+    .socials a:hover,
+    .skill-name:hover,
+    .skill-tag:hover {
+        transform: none;
+    }
+}
+
 /* ============ REDUCED MOTION ============ */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -1763,6 +2013,7 @@ footer {
     .scroll-progress,
     .mobile-menu-overlay,
     .skip-link,
+    .to-top,
     .marquee {
         display: none !important;
     }
